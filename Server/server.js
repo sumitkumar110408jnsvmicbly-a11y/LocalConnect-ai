@@ -230,13 +230,21 @@ async function seedAdminUser() {
   });
 }
 
+async function connectDatabase() {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/localconnect_ai");
+  console.log("MongoDB connected");
+
+  await seedDatabase();
+  await seedAdminUser();
+}
+
 async function startServer() {
   try {
-    await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/localconnect_ai");
-    console.log("MongoDB connected");
-
-    await seedDatabase();
-    await seedAdminUser();
+    await connectDatabase();
 
     app.listen(port, () => {
       console.log(`Example app listening on port ${port}`);
@@ -247,4 +255,8 @@ async function startServer() {
   }
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+module.exports = { app, connectDatabase };

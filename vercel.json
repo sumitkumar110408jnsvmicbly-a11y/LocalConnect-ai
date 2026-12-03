@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm --prefix Client install",
+  "installCommand": "npm install && npm --prefix Client install && npm --prefix Server install",
   "buildCommand": "npm --prefix Client run build",
   "outputDirectory": "Client/dist",
   "rewrites": [
