@@ -40,3 +40,7 @@ VITE_API_URL=https://your-backend-url.example.com
 ```
 
 Do not commit real credentials or `.env` files.
+
+My project url
+
+"https://localconnect-sage.vercel.app/"
